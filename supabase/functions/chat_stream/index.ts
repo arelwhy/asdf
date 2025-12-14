@@ -9,8 +9,8 @@ const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY') || 'sk-emergent-773E84549C
 const GEMINI_API_URL = 'https://api.emergentmethods.ai/v1/chat/completions'
 
 // Daily usage limits
-const FREE_DAILY_LIMIT = 10
-const PREMIUM_DAILY_LIMIT = 100
+const FREE_DAILY_LIMIT = 25
+const PREMIUM_DAILY_LIMIT = 300
 
 interface ChatRequest {
   chatId?: string
