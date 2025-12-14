@@ -112,6 +112,37 @@ export default function Chat() {
     }
   }
 
+  const handleAttachmentClick = () => {
+    if (!profile?.is_premium) {
+      setShowPaywall(true)
+    } else {
+      fileInputRef.current?.click()
+    }
+  }
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || [])
+    
+    // Check limits: max 5 files, max 10MB each
+    if (attachments.length + files.length > 5) {
+      alert('Maksimum 5 dosya ekleyebilirsiniz')
+      return
+    }
+    
+    for (const file of files) {
+      if (file.size > 10 * 1024 * 1024) {
+        alert(`${file.name} çok büyük. Maksimum 10MB`)
+        return
+      }
+    }
+    
+    setAttachments([...attachments, ...files])
+  }
+
+  const removeAttachment = (index: number) => {
+    setAttachments(attachments.filter((_, i) => i !== index))
+  }
+
   return (
     <div className=\"flex flex-col h-[calc(100vh-8rem)]\">
       {/* Header */}
