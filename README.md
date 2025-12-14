@@ -273,7 +273,8 @@ Admin capabilities:
 - Tracked in `profiles.daily_usage`
 - Resets daily via `daily_usage_date`
 - Enforced in Edge Function
-- Free: 10/day, Premium: 100/day
+- Free: 25/day, Premium: 300/day
+- Admin users bypass all limits
 
 ### AI Chat Flow
 1. Client sends message to Edge Function
