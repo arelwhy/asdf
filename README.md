@@ -228,8 +228,9 @@ Admin capabilities:
 3. **Chat**
    - Send message
    - Receive AI response
+   - File attachments (Premium only, max 5 files, 10MB each)
    - Daily usage counter increments
-   - Limit enforcement (10 for free, 100 for premium)
+   - Limit enforcement (25 for free, 300 for premium)
 
 4. **History**
    - List all chats
