@@ -172,7 +172,7 @@ export default function Premium() {
           <CardContent className="space-y-3">
             <div className="flex items-center gap-3">
               <Check className="w-5 h-5 text-muted-foreground" />
-              <span className="text-muted-foreground">Günde 10 AI mesajı</span>
+              <span className="text-muted-foreground">Günde 25 AI mesajı</span>
             </div>
             <div className="flex items-center gap-3">
               <Check className="w-5 h-5 text-muted-foreground" />
