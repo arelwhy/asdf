@@ -1,27 +1,32 @@
 import { useState, useEffect, useRef } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { supabase } from '../lib/supabase'
 import { Button } from '../components/ui/Button'
 import { Textarea } from '../components/ui/Textarea'
-import { Send, Loader2, Paperclip } from 'lucide-react'
+import { Send, Loader2, Paperclip, Crown, X } from 'lucide-react'
 import { formatRelativeTime } from '../lib/utils'
 
 interface Message {
   id: string
   role: 'user' | 'assistant' | 'system'
   content: string
+  attachments?: any[]
   created_at: string
 }
 
 export default function Chat() {
   const { chatId } = useParams()
-  const { user } = useAuth()
+  const navigate = useNavigate()
+  const { user, profile } = useAuth()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [currentChatId, setCurrentChatId] = useState(chatId || '')
+  const [showPaywall, setShowPaywall] = useState(false)
+  const [attachments, setAttachments] = useState<File[]>([])
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (chatId) {
