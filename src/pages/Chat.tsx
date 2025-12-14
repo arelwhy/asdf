@@ -197,6 +197,25 @@ export default function Chat() {
 
       {/* Input */}
       <div className=\"pt-4 border-t border-border\">
+        {attachments.length > 0 && (
+          <div className=\"flex gap-2 mb-3 flex-wrap\">
+            {attachments.map((file, index) => (
+              <div
+                key={index}
+                className=\"flex items-center gap-2 px-3 py-2 bg-muted rounded-lg text-sm\"
+              >
+                <Paperclip className=\"w-4 h-4\" />
+                <span className=\"truncate max-w-[150px]\">{file.name}</span>
+                <button
+                  onClick={() => removeAttachment(index)}
+                  className=\"text-muted-foreground hover:text-foreground\"
+                >
+                  <X className=\"w-4 h-4\" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
         <div className=\"flex gap-2\">
           <Textarea
             value={input}
@@ -212,23 +231,71 @@ export default function Chat() {
               onClick={sendMessage}
               disabled={loading || !input.trim()}
               className=\"flex-shrink-0\"
+              data-testid=\"chat-send-button\"
             >
               <Send className=\"w-4 h-4\" />
             </Button>
             <Button
               size=\"icon\"
               variant=\"outline\"
-              disabled
-              title=\"Dosya ekleri premium özelliği\"
+              onClick={handleAttachmentClick}
+              title={profile?.is_premium ? 'Dosya ekle' : 'Premium özelliği'}
+              data-testid=\"chat-attachment-button\"
             >
               <Paperclip className=\"w-4 h-4\" />
             </Button>
           </div>
         </div>
+        <input
+          ref={fileInputRef}
+          type=\"file\"
+          multiple
+          accept=\"*/*\"
+          className=\"hidden\"
+          onChange={handleFileSelect}
+        />
         <p className=\"text-xs text-muted-foreground mt-2\">
           AI yanıtları hatalı olabilir. Önemli kararlar için doğrulayın.
         </p>
       </div>
+
+      {/* Paywall Modal */}
+      {showPaywall && (
+        <div className=\"fixed inset-0 bg-black/50 flex items-center justify-center z-50\" onClick={() => setShowPaywall(false)}>
+          <div className=\"bg-card p-8 rounded-lg max-w-md w-full mx-4\" onClick={(e) => e.stopPropagation()}>
+            <div className=\"text-center\">
+              <div className=\"inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4\">
+                <Crown className=\"w-8 h-8 text-primary\" />
+              </div>
+              <h2 className=\"text-2xl font-bold text-foreground mb-2\">Premium Özelliği</h2>
+              <p className=\"text-muted-foreground mb-6\">
+                Dosya ekleri Premium üyeler için sunulmaktadır. Premium'a geçerek bu özelliği ve daha fazlasını kullanabilirsiniz.
+              </p>
+              <div className=\"space-y-3\">
+                <Button
+                  className=\"w-full\"
+                  onClick={() => {
+                    setShowPaywall(false)
+                    navigate('/app/premium')
+                  }}
+                  data-testid=\"paywall-upgrade-button\"
+                >
+                  <Crown className=\"w-4 h-4 mr-2\" />
+                  Premium'a Geç
+                </Button>
+                <Button
+                  variant=\"outline\"
+                  className=\"w-full\"
+                  onClick={() => setShowPaywall(false)}
+                  data-testid=\"paywall-close-button\"
+                >
+                  Kapat
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
