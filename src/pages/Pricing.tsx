@@ -58,18 +58,18 @@ export default function Pricing() {
   ]
 
   return (
-    <div className=\"min-h-screen bg-background\">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className=\"border-b border-border bg-card/50 backdrop-blur\">
-        <div className=\"container mx-auto px-6 py-4 flex items-center justify-between\">
-          <Link to=\"/\">
-            <h1 className=\"text-2xl font-bold text-primary\">Lera</h1>
+      <header className="border-b border-border bg-card/50 backdrop-blur">
+        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+          <Link to="/">
+            <h1 className="text-2xl font-bold text-primary">Lera</h1>
           </Link>
-          <div className=\"flex items-center gap-4\">
-            <Link to=\"/login\">
-              <Button variant=\"ghost\">Giriş Yap</Button>
+          <div className="flex items-center gap-4">
+            <Link to="/login">
+              <Button variant="ghost">Giriş Yap</Button>
             </Link>
-            <Link to=\"/register\">
+            <Link to="/register">
               <Button>Başla</Button>
             </Link>
           </div>
@@ -77,26 +77,26 @@ export default function Pricing() {
       </header>
 
       {/* Pricing section */}
-      <section className=\"container mx-auto px-6 py-20\">
-        <div className=\"max-w-5xl mx-auto\">
-          <div className=\"text-center mb-16\">
-            <h2 className=\"text-4xl font-bold text-foreground mb-4\">
+      <section className="container mx-auto px-6 py-20">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-foreground mb-4">
               Size Uygun Planı Seçin
             </h2>
-            <p className=\"text-lg text-muted-foreground\">
+            <p className="text-lg text-muted-foreground">
               İhtiyaçlarınıza göre ölçeklendirilebilir fiyatlandırma
             </p>
           </div>
 
-          <div className=\"grid md:grid-cols-3 gap-8\">
+          <div className="grid md:grid-cols-3 gap-8">
             {plans.map((plan) => (
               <Card 
                 key={plan.name}
                 className={plan.popular ? 'border-primary shadow-lg relative' : ''}
               >
                 {plan.popular && (
-                  <div className=\"absolute -top-4 left-1/2 transform -translate-x-1/2\">
-                    <span className=\"bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full\">
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <span className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
                       En Popüler
                     </span>
                   </div>
@@ -104,25 +104,25 @@ export default function Pricing() {
                 <CardHeader>
                   <CardTitle>{plan.name}</CardTitle>
                   <CardDescription>{plan.description}</CardDescription>
-                  <div className=\"mt-4\">
-                    <span className=\"text-4xl font-bold text-foreground\">{plan.price}</span>
-                    <span className=\"text-muted-foreground\">{plan.period}</span>
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold text-foreground">{plan.price}</span>
+                    <span className="text-muted-foreground">{plan.period}</span>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <ul className=\"space-y-3\">
+                  <ul className="space-y-3">
                     {plan.features.map((feature, i) => (
-                      <li key={i} className=\"flex items-start gap-3\">
-                        <Check className=\"w-5 h-5 text-primary flex-shrink-0 mt-0.5\" />
-                        <span className=\"text-sm text-muted-foreground\">{feature}</span>
+                      <li key={i} className="flex items-start gap-3">
+                        <Check className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                        <span className="text-sm text-muted-foreground">{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </CardContent>
                 <CardFooter>
-                  <Link to={plan.href} className=\"w-full\">
+                  <Link to={plan.href} className="w-full">
                     <Button 
-                      className=\"w-full\"
+                      className="w-full"
                       variant={plan.popular ? 'default' : 'outline'}
                     >
                       {plan.cta}
