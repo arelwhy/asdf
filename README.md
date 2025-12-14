@@ -196,8 +196,8 @@ Admin capabilities:
 1. Go to `/app/premium`
 2. Enter a Premium Key
 3. Activate to unlock:
-   - 100 daily messages (vs 10 free)
-   - File attachments
+   - 300 daily messages (vs 25 free)
+   - File attachments (max 5 files, 10MB each)
    - Priority support
    - JSON export
    - PRO badge
