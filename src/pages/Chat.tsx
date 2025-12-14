@@ -172,12 +172,18 @@ export default function Chat() {
             className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[80%] rounded-lg px-4 py-3 ${\n                message.role === 'user'\n                  ? 'bg-primary text-primary-foreground'\n                  : 'bg-muted text-foreground'\n              }`}
+              className={`max-w-[80%] rounded-lg px-4 py-3 ${
+                message.role === 'user'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-foreground'
+              }`}
             >
               <div className="flex items-start gap-3">
                 <div className="flex-1">
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
-                  <p className="text-xs opacity-70 mt-2">\n                    {formatRelativeTime(message.created_at)}\n                  </p>
+                  <p className="text-xs opacity-70 mt-2">
+                    {formatRelativeTime(message.created_at)}
+                  </p>
                 </div>
               </div>
             </div>
