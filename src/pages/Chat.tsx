@@ -144,24 +144,24 @@ export default function Chat() {
   }
 
   return (
-    <div className=\"flex flex-col h-[calc(100vh-8rem)]\">
+    <div className="flex flex-col h-[calc(100vh-8rem)]">
       {/* Header */}
-      <div className=\"flex items-center justify-between pb-4 border-b border-border\">
+      <div className="flex items-center justify-between pb-4 border-b border-border">
         <div>
-          <h1 className=\"text-2xl font-bold text-foreground\">AI Chat</h1>
-          <p className=\"text-sm text-muted-foreground\">
+          <h1 className="text-2xl font-bold text-foreground">AI Chat</h1>
+          <p className="text-sm text-muted-foreground">
             {messages.length > 0 ? `${messages.length} mesaj` : 'Yeni sohbet başlatın'}
           </p>
         </div>
       </div>
 
       {/* Messages */}
-      <div className=\"flex-1 overflow-y-auto py-6 space-y-4\">
+      <div className="flex-1 overflow-y-auto py-6 space-y-4">
         {messages.length === 0 && !loading && (
-          <div className=\"flex items-center justify-center h-full\">
-            <div className=\"text-center\">
-              <p className=\"text-muted-foreground mb-4\">Henüz mesaj yok</p>
-              <p className=\"text-sm text-muted-foreground\">Aşağıdan bir mesaj göndererek başlayın</p>
+          <div className="flex items-center justify-center h-full">
+            <div className="text-center">
+              <p className="text-muted-foreground mb-4">Henüz mesaj yok</p>
+              <p className="text-sm text-muted-foreground">Aşağıdan bir mesaj göndererek başlayın</p>
             </div>
           </div>
         )}
@@ -174,10 +174,10 @@ export default function Chat() {
             <div
               className={`max-w-[80%] rounded-lg px-4 py-3 ${\n                message.role === 'user'\n                  ? 'bg-primary text-primary-foreground'\n                  : 'bg-muted text-foreground'\n              }`}
             >
-              <div className=\"flex items-start gap-3\">
-                <div className=\"flex-1\">
-                  <p className=\"text-sm whitespace-pre-wrap\">{message.content}</p>
-                  <p className=\"text-xs opacity-70 mt-2\">\n                    {formatRelativeTime(message.created_at)}\n                  </p>
+              <div className="flex items-start gap-3">
+                <div className="flex-1">
+                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                  <p className="text-xs opacity-70 mt-2">\n                    {formatRelativeTime(message.created_at)}\n                  </p>
                 </div>
               </div>
             </div>
@@ -185,9 +185,9 @@ export default function Chat() {
         ))}
 
         {loading && (
-          <div className=\"flex justify-start\">
-            <div className=\"bg-muted text-foreground rounded-lg px-4 py-3\">
-              <Loader2 className=\"w-5 h-5 animate-spin\" />
+          <div className="flex justify-start">
+            <div className="bg-muted text-foreground rounded-lg px-4 py-3">
+              <Loader2 className="w-5 h-5 animate-spin" />
             </div>
           </div>
         )}
@@ -196,98 +196,98 @@ export default function Chat() {
       </div>
 
       {/* Input */}
-      <div className=\"pt-4 border-t border-border\">
+      <div className="pt-4 border-t border-border">
         {attachments.length > 0 && (
-          <div className=\"flex gap-2 mb-3 flex-wrap\">
+          <div className="flex gap-2 mb-3 flex-wrap">
             {attachments.map((file, index) => (
               <div
                 key={index}
-                className=\"flex items-center gap-2 px-3 py-2 bg-muted rounded-lg text-sm\"
+                className="flex items-center gap-2 px-3 py-2 bg-muted rounded-lg text-sm"
               >
-                <Paperclip className=\"w-4 h-4\" />
-                <span className=\"truncate max-w-[150px]\">{file.name}</span>
+                <Paperclip className="w-4 h-4" />
+                <span className="truncate max-w-[150px]">{file.name}</span>
                 <button
                   onClick={() => removeAttachment(index)}
-                  className=\"text-muted-foreground hover:text-foreground\"
+                  className="text-muted-foreground hover:text-foreground"
                 >
-                  <X className=\"w-4 h-4\" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             ))}
           </div>
         )}
-        <div className=\"flex gap-2\">
+        <div className="flex gap-2">
           <Textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder=\"Mesajınızı yazın... (Enter: gönder, Shift+Enter: yeni satır)\"
-            className=\"min-h-[60px] max-h-[200px]\"
+            placeholder="Mesajınızı yazın... (Enter: gönder, Shift+Enter: yeni satır)"
+            className="min-h-[60px] max-h-[200px]"
             disabled={loading}
           />
-          <div className=\"flex flex-col gap-2\">
+          <div className="flex flex-col gap-2">
             <Button
-              size=\"icon\"
+              size="icon"
               onClick={sendMessage}
               disabled={loading || !input.trim()}
-              className=\"flex-shrink-0\"
-              data-testid=\"chat-send-button\"
+              className="flex-shrink-0"
+              data-testid="chat-send-button"
             >
-              <Send className=\"w-4 h-4\" />
+              <Send className="w-4 h-4" />
             </Button>
             <Button
-              size=\"icon\"
-              variant=\"outline\"
+              size="icon"
+              variant="outline"
               onClick={handleAttachmentClick}
               title={profile?.is_premium ? 'Dosya ekle' : 'Premium özelliği'}
-              data-testid=\"chat-attachment-button\"
+              data-testid="chat-attachment-button"
             >
-              <Paperclip className=\"w-4 h-4\" />
+              <Paperclip className="w-4 h-4" />
             </Button>
           </div>
         </div>
         <input
           ref={fileInputRef}
-          type=\"file\"
+          type="file"
           multiple
-          accept=\"*/*\"
-          className=\"hidden\"
+          accept="*/*"
+          className="hidden"
           onChange={handleFileSelect}
         />
-        <p className=\"text-xs text-muted-foreground mt-2\">
+        <p className="text-xs text-muted-foreground mt-2">
           AI yanıtları hatalı olabilir. Önemli kararlar için doğrulayın.
         </p>
       </div>
 
       {/* Paywall Modal */}
       {showPaywall && (
-        <div className=\"fixed inset-0 bg-black/50 flex items-center justify-center z-50\" onClick={() => setShowPaywall(false)}>
-          <div className=\"bg-card p-8 rounded-lg max-w-md w-full mx-4\" onClick={(e) => e.stopPropagation()}>
-            <div className=\"text-center\">
-              <div className=\"inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4\">
-                <Crown className=\"w-8 h-8 text-primary\" />
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50" onClick={() => setShowPaywall(false)}>
+          <div className="bg-card p-8 rounded-lg max-w-md w-full mx-4" onClick={(e) => e.stopPropagation()}>
+            <div className="text-center">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+                <Crown className="w-8 h-8 text-primary" />
               </div>
-              <h2 className=\"text-2xl font-bold text-foreground mb-2\">Premium Özelliği</h2>
-              <p className=\"text-muted-foreground mb-6\">
+              <h2 className="text-2xl font-bold text-foreground mb-2">Premium Özelliği</h2>
+              <p className="text-muted-foreground mb-6">
                 Dosya ekleri Premium üyeler için sunulmaktadır. Premium'a geçerek bu özelliği ve daha fazlasını kullanabilirsiniz.
               </p>
-              <div className=\"space-y-3\">
+              <div className="space-y-3">
                 <Button
-                  className=\"w-full\"
+                  className="w-full"
                   onClick={() => {
                     setShowPaywall(false)
                     navigate('/app/premium')
                   }}
-                  data-testid=\"paywall-upgrade-button\"
+                  data-testid="paywall-upgrade-button"
                 >
-                  <Crown className=\"w-4 h-4 mr-2\" />
+                  <Crown className="w-4 h-4 mr-2" />
                   Premium'a Geç
                 </Button>
                 <Button
-                  variant=\"outline\"
-                  className=\"w-full\"
+                  variant="outline"
+                  className="w-full"
                   onClick={() => setShowPaywall(false)}
-                  data-testid=\"paywall-close-button\"
+                  data-testid="paywall-close-button"
                 >
                   Kapat
                 </Button>
