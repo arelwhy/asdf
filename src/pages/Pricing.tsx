@@ -134,9 +134,9 @@ export default function Pricing() {
           </div>
 
           {/* Turkey payment note */}
-          <div className=\"mt-12 p-6 bg-card border border-border rounded-lg\">
-            <h3 className=\"text-lg font-semibold text-foreground mb-2\">Ödeme Bilgisi</h3>
-            <p className=\"text-sm text-muted-foreground\">
+          <div className="mt-12 p-6 bg-card border border-border rounded-lg">
+            <h3 className="text-lg font-semibold text-foreground mb-2">Ödeme Bilgisi</h3>
+            <p className="text-sm text-muted-foreground">
               Türkiye için özel ödeme entegrasyonu yakında eklenecektir. 
               Şu anda Premium Key sistemiyle premium özelliklere erişebilirsiniz.
             </p>
