@@ -341,38 +341,74 @@ CREATE INDEX IF NOT EXISTS idx_premium_keys_key ON public.premium_keys(key);
 CREATE INDEX IF NOT EXISTS idx_subscriptions_user ON public.subscriptions(user_id);
 
 -- ============================================
--- STORAGE
+-- STORAGE BUCKETS & POLICIES
 -- ============================================
 
--- Create avatars bucket (run this in Storage > Policies section or via SQL)
--- INSERT INTO storage.buckets (id, name, public) VALUES ('avatars', 'avatars', true);
+-- IMPORTANT: Storage buckets and policies must be created via Supabase Dashboard or CLI
+-- Go to Storage section in Supabase Dashboard and:
 
--- Storage policies for avatars bucket
--- Users can upload their own avatar
--- CREATE POLICY "Users can upload own avatar"
---   ON storage.objects FOR INSERT
---   WITH CHECK (
---     bucket_id = 'avatars' AND
---     auth.uid()::text = (storage.foldername(name))[1]
---   );
+-- 1. Create 'avatars' bucket (public)
+--    - Bucket name: avatars
+--    - Public bucket: YES
+--    - File size limit: 2MB
+--    - Allowed MIME types: image/*
 
--- Users can update their own avatar
--- CREATE POLICY "Users can update own avatar"
---   ON storage.objects FOR UPDATE
---   USING (
---     bucket_id = 'avatars' AND
---     auth.uid()::text = (storage.foldername(name))[1]
---   );
+-- 2. Create 'attachments' bucket (private with signed URLs)
+--    - Bucket name: attachments  
+--    - Public bucket: NO
+--    - File size limit: 10MB
+--    - Allowed MIME types: */* (all types)
 
--- Users can delete their own avatar
--- CREATE POLICY "Users can delete own avatar"
---   ON storage.objects FOR DELETE
---   USING (
---     bucket_id = 'avatars' AND
---     auth.uid()::text = (storage.foldername(name))[1]
---   );
+-- Then create these policies in Storage > Policies:
 
--- Anyone can view avatars (public read)
--- CREATE POLICY "Anyone can view avatars"
---   ON storage.objects FOR SELECT
---   USING (bucket_id = 'avatars');
+-- AVATARS BUCKET POLICIES:
+
+-- Policy: "Users can upload own avatar"
+-- Bucket: avatars
+-- Operation: INSERT
+-- Policy definition:
+--   (bucket_id = 'avatars'::text) AND 
+--   ((auth.uid())::text = (storage.foldername(name))[1])
+
+-- Policy: "Users can update own avatar"
+-- Bucket: avatars
+-- Operation: UPDATE
+-- Policy definition:
+--   (bucket_id = 'avatars'::text) AND 
+--   ((auth.uid())::text = (storage.foldername(name))[1])
+
+-- Policy: "Users can delete own avatar"
+-- Bucket: avatars
+-- Operation: DELETE
+-- Policy definition:
+--   (bucket_id = 'avatars'::text) AND 
+--   ((auth.uid())::text = (storage.foldername(name))[1])
+
+-- Policy: "Anyone can view avatars"
+-- Bucket: avatars
+-- Operation: SELECT
+-- Policy definition:
+--   bucket_id = 'avatars'::text
+
+-- ATTACHMENTS BUCKET POLICIES:
+
+-- Policy: "Users can upload own attachments"
+-- Bucket: attachments
+-- Operation: INSERT
+-- Policy definition:
+--   (bucket_id = 'attachments'::text) AND 
+--   ((auth.uid())::text = (storage.foldername(name))[1])
+
+-- Policy: "Users can view own attachments"
+-- Bucket: attachments
+-- Operation: SELECT
+-- Policy definition:
+--   (bucket_id = 'attachments'::text) AND 
+--   ((auth.uid())::text = (storage.foldername(name))[1])
+
+-- Policy: "Users can delete own attachments"
+-- Bucket: attachments
+-- Operation: DELETE
+-- Policy definition:
+--   (bucket_id = 'attachments'::text) AND 
+--   ((auth.uid())::text = (storage.foldername(name))[1])
